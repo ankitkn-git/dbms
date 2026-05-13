@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Library Management System - A DBMS Mini Project for managing books, members, and transactions">
+  <title>Library Management System | DBMS Mini Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <line x1="8" y1="7" x2="16" y2="7"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <h1>LibraryDB</h1>
+            <span>Management System</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="books" id="nav-books">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Books</span>
+        </a>
+        <a href="#" class="nav-item" data-page="members" id="nav-members">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Members</span>
+        </a>
+        <a href="#" class="nav-item" data-page="transactions" id="nav-transactions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <span>Transactions</span>
+        </a>
+        <a href="#" class="nav-item" data-page="query" id="nav-query">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+            <line x1="12" y1="2" x2="12" y2="22" opacity="0.3"/>
+          </svg>
+          <span>SQL Console</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="db-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+          <span>SQLite Database</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="topbar-title">
+          <h2 id="page-title">Dashboard</h2>
+          <p id="page-subtitle">Overview of your library system</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-box" id="global-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" placeholder="Search..." id="global-search" autocomplete="off">
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Container -->
+      <div class="page-container" id="page-container">
+        <!-- Dashboard Page -->
+        <section class="page active" id="page-dashboard">
+          <div class="stats-grid" id="stats-grid">
+            <!-- Stats cards injected by JS -->
+          </div>
+          <div class="dashboard-grid">
+            <div class="card genre-chart-card">
+              <div class="card-header">
+                <h3>Books by Genre</h3>
+              </div>
+              <div class="card-body">
+                <div class="genre-bars" id="genre-bars"></div>
+              </div>
+            </div>
+            <div class="card popular-books-card">
+              <div class="card-header">
+                <h3>Most Popular Books</h3>
+              </div>
+              <div class="card-body">
+                <div class="popular-list" id="popular-list"></div>
+              </div>
+            </div>
+            <div class="card recent-activity-card">
+              <div class="card-header">
+                <h3>Recent Activity</h3>
+              </div>
+              <div class="card-body">
+                <div class="activity-list" id="activity-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Books Page -->
+        <section class="page" id="page-books">
+          <div class="page-actions">
+            <div class="filter-group">
+              <select id="book-genre-filter" class="filter-select">
+                <option value="">All Genres</option>
+              </select>
+              <select id="book-sort" class="filter-select">
+                <option value="">Latest Added</option>
+                <option value="title">Title A-Z</option>
+                <option value="author">Author A-Z</option>
+                <option value="year">Year (Newest)</option>
+                <option value="available">Availability</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="add-book-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Add Book
+            </button>
+          </div>
+          <div class="books-grid" id="books-grid">
+            <!-- Book cards injected by JS -->
+          </div>
+        </section>
+
+        <!-- Members Page -->
+        <section class="page" id="page-members">
+          <div class="page-actions">
+            <div class="filter-group">
+              <select id="member-type-filter" class="filter-select">
+                <option value="">All Types</option>
+                <option value="Standard">Standard</option>
+                <option value="Premium">Premium</option>
+                <option value="Student">Student</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="add-member-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Add Member
+            </button>
+          </div>
+          <div class="members-grid" id="members-grid">
+            <!-- Member cards injected by JS -->
+          </div>
+        </section>
+
+        <!-- Transactions Page -->
+        <section class="page" id="page-transactions">
+          <div class="page-actions">
+            <div class="filter-group">
+              <select id="txn-status-filter" class="filter-select">
+                <option value="">All Status</option>
+                <option value="Issued">Issued</option>
+                <option value="Returned">Returned</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="issue-book-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Issue Book
+            </button>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="transactions-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Book</th>
+                  <th>Member</th>
+                  <th>Issue Date</th>
+                  <th>Due Date</th>
+                  <th>Return Date</th>
+                  <th>Status</th>
+                  <th>Fine</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-tbody">
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SQL Console Page -->
+        <section class="page" id="page-query">
+          <div class="sql-console">
+            <div class="card sql-editor-card">
+              <div class="card-header">
+                <h3>SQL Query Editor</h3>
+                <div class="sql-samples">
+                  <button class="btn btn-sm btn-ghost" onclick="app.loadSampleQuery(0)">All Books</button>
+                  <button class="btn btn-sm btn-ghost" onclick="app.loadSampleQuery(1)">Issued Books</button>
+                  <button class="btn btn-sm btn-ghost" onclick="app.loadSampleQuery(2)">Overdue</button>
+                  <button class="btn btn-sm btn-ghost" onclick="app.loadSampleQuery(3)">Join Query</button>
+                  <button class="btn btn-sm btn-ghost" onclick="app.loadSampleQuery(4)">Aggregation</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <textarea id="sql-input" class="sql-textarea" placeholder="Enter your SQL SELECT query here..." spellcheck="false">SELECT * FROM books LIMIT 10;</textarea>
+                <div class="sql-actions">
+                  <button class="btn btn-primary" id="run-query-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                      <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Run Query
+                  </button>
+                  <span class="query-info" id="query-info"></span>
+                </div>
+              </div>
+            </div>
+            <div class="card sql-results-card">
+              <div class="card-header">
+                <h3>Results</h3>
+              </div>
+              <div class="card-body">
+                <div class="table-wrapper" id="query-results">
+                  <p class="placeholder-text">Run a query to see results here</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button class="modal-close" id="modal-close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamic form content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
